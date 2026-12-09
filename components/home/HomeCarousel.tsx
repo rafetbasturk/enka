@@ -39,36 +39,44 @@ const carouselImages = [
 export function HomeCarousel() {
   const t = useTranslations("slides");
   const [api, setApi] = React.useState<CarouselApi>();
-  const [current, setCurrent] = React.useState(0);
   const [progress, setProgress] = React.useState(0);
+  const progressRef = React.useRef(0);
   const [isPaused, setIsPaused] = React.useState(false);
 
   const SLIDE_DURATION = 6000; // 6 seconds
   const UPDATE_INTERVAL = 50; // 50ms for smoother progress
 
-  React.useEffect(() => {
-    if (!api) return;
-
-    setCurrent(api.selectedScrollSnap());
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap());
+  const subscribeToSlide = React.useCallback((onChange: () => void) => {
+    const onSelect = () => {
+      progressRef.current = 0;
       setProgress(0);
-    });
+      onChange();
+    };
+    api?.on("select", onSelect);
+    return () => {
+      api?.off("select", onSelect);
+    };
   }, [api]);
+  const current = React.useSyncExternalStore(
+    subscribeToSlide,
+    () => api?.selectedScrollSnap() ?? 0,
+    () => 0,
+  );
 
   // Unified Autoplay and Progress logic
   React.useEffect(() => {
     if (!api || isPaused) return;
 
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + 100 / (SLIDE_DURATION / UPDATE_INTERVAL);
-        if (next >= 100) {
-          api.scrollNext();
-          return 0;
-        }
-        return next;
-      });
+      const next = progressRef.current + 100 / (SLIDE_DURATION / UPDATE_INTERVAL);
+      if (next >= 100) {
+        progressRef.current = 0;
+        setProgress(0);
+        api.scrollNext();
+        return;
+      }
+      progressRef.current = next;
+      setProgress(next);
     }, UPDATE_INTERVAL);
 
     return () => clearInterval(interval);
