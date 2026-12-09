@@ -18,9 +18,6 @@ export default function BackgroundVisuals() {
         transition={{ duration: 2, delay: 0.5 }}
         className="absolute bottom-[10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-blue-500/10 blur-[100px]"
       />
-
-      {/* Noise Texture Overlay */}
-      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
     </div>
   );
 }
