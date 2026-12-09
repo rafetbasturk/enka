@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { MachineCard } from "../machines/MachineCard";
+import { MachineCard, type Machine } from "../machines/MachineCard";
 
 import machine0 from "@/public/images/machines/hyundai-f4600.webp";
 import machine1 from "@/public/images/machines/akira-seiki-v2.5.webp";
@@ -36,7 +36,7 @@ const machineImages = [
 
 export default function MachinesPage() {
   const t = useTranslations("machines");
-  const machines = t.raw("list") as any[];
+  const machines = t.raw("list") as Machine[];
 
   return (
     <div className="relative min-h-[calc(100vh-80px)] overflow-hidden bg-background">

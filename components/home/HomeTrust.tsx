@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 export default function HomeTrust() {
   const t = useTranslations("home.trust");
@@ -55,7 +55,7 @@ function TrustItem({
 }: {
   value: string;
   label: string;
-  variants: any;
+  variants: Variants;
 }) {
   return (
     <motion.div variants={variants} className="text-left">

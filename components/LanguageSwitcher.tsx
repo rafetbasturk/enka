@@ -2,8 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
-import { useParams } from "next/navigation";
-import { startTransition, useEffect, useState } from "react";
+import { startTransition } from "react";
 import {
   Select,
   SelectContent,
@@ -14,31 +13,15 @@ import {
 import { cn } from "@/lib/utils";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const t = useTranslations("navbar");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const params = useParams();
-
   const handleLanguageChange = (newLocale: string) => {
     startTransition(() => {
-      router.replace(
-        // @ts-expect-error -- TypeScript will validate that only known `params`
-        // are used in combination with a given `pathname`. Since the two will
-        // always match for the current route, we can skip runtime checks.
-        { pathname, params },
-        { locale: newLocale },
-      );
+      router.replace(pathname, { locale: newLocale });
     });
   };
-
-  if (!mounted) return null;
 
   return (
     <div className={cn("relative", className)}>

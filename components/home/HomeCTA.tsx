@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 import { motion } from "framer-motion";
 import { Phone, ArrowRight } from "lucide-react";
 
@@ -39,13 +40,13 @@ export default function HomeCTA() {
               {t("call")}
             </a>
 
-            <a
+            <Link
               href="/contact"
               className="group flex items-center justify-center gap-3 px-8 py-4 rounded-xl border-2 border-white/30 font-bold transition-all hover:bg-white/10 hover:border-white active:scale-95"
             >
               {t("offer")}
               <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
           </div>
         </motion.div>
       </div>

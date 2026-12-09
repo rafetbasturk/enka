@@ -6,16 +6,18 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Settings2, Calendar, HardDrive } from "lucide-react";
 import { Badge } from "../ui/badge";
 
+export interface Machine {
+  id: number;
+  name: string;
+  desc: string;
+  model: string;
+  specs: Record<string, string>;
+  type?: string;
+}
+
 interface MachineProps {
   specs: string;
-  machine: {
-    id: number;
-    name: string;
-    desc: string;
-    model: string;
-    specs: Record<string, string>;
-    type?: string;
-  };
+  machine: Machine;
   image: StaticImageData;
 }
 

@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import { useLinks } from "@/hooks/useLinks";
 import Logo from "./Logo";
 import { SEO } from "@/lib/seo";
-import Since from "./Since";
 
 export default function Footer() {
   const t = useTranslations("footer");

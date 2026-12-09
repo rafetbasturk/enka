@@ -1,4 +1,4 @@
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
@@ -36,12 +36,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   const { site } = SEO;
 
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
   const baseUrl = site.baseUrl;
-  const siteName = site.name[locale as keyof typeof site.name];
+  const siteName = site.name[locale];
 
   return {
     metadataBase: new URL(baseUrl),
@@ -127,8 +131,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
 
-  // Ensure that the incoming `locale` is valid
-  if (!routing.locales.includes(locale as any)) {
+  if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 

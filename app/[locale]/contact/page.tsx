@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactDetails from "@/components/contact/ContactDetails";
 import MapComponent from "@/components/contact/MapComponent";
@@ -36,8 +35,6 @@ export async function generateMetadata({
 }
 
 export default function Contact() {
-  const t = useTranslations("contact");
-
   return (
     <>
       <BackgroundVisuals />
