@@ -29,7 +29,7 @@ export const SEO = {
     },
 
     description: {
-      tr: "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde yerleşik bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
+      tr: "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde faaliyet gösteren bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
       en: "En-Ka Machining & Mold is a CNC machining and mold manufacturing company based in Bursa Çalı Sanayi Bölgesi. We provide precision machining and mold manufacturing services for various industries.",
     },
 

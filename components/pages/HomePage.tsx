@@ -1,22 +1,15 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import HomeServices from "../home/HomeServices";
-import HomeCTA from "../home/HomeCTA";
 import HomeHero from "../home/HomeHero";
+import HomeProjectProcess from "../home/HomeProjectProcess";
 import { FAQSection } from "../faq/FAQSection";
+import styles from "../marketing.module.css";
 
 export default function HomePage() {
-  const t = useTranslations("home");
   return (
     <>
-      <header>
-        <h1 className="sr-only">{t("seoH1")}</h1>
+      <div className={`${styles.page} ${styles.homePage}`}>
         <HomeHero />
-      </header>
-
-      <HomeServices />
-      <HomeCTA />
+        <HomeProjectProcess />
+      </div>
       <FAQSection />
     </>
   );

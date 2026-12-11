@@ -1,5 +1,8 @@
 import MachinesPage from "@/components/pages/MachinesPage";
+import { getLocalizedAlternates, routing } from "@/i18n/routing";
 import { SEO } from "@/lib/seo";
+import { hasLocale } from "next-intl";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -7,6 +10,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
   const messages = (await import(`@/messages/${locale}.json`)).default;
   const { site } = SEO;
   const baseUrl = site.baseUrl;
@@ -14,9 +19,7 @@ export async function generateMetadata({
   return {
     title: messages.machines.title,
     description: messages.machines.description,
-    alternates: {
-      canonical: `${baseUrl}/${locale}/machines`,
-    },
+    alternates: getLocalizedAlternates(locale, "/machines"),
     openGraph: {
       title: messages.machines.title,
       description: messages.machines.description,

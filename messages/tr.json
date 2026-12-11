@@ -1,6 +1,7 @@
 {
   "navbar": {
     "home": "Ana Sayfa",
+    "capabilities": "Kabiliyetler",
     "machines": "Makine Parkuru",
     "references": "Referanslar",
     "contact": "İletişim",
@@ -8,6 +9,12 @@
     "languageSwitcher": {
       "en": "İngilizce",
       "tr": "Türkçe"
+    },
+    "theme": "Tema",
+    "themeSwitcher": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
     }
   },
   "Machines": {
@@ -26,7 +33,7 @@
   "footer": {
     "company": "En-Ka Makine Kalıp",
     "rights": "Tüm hakları saklıdır.",
-    "about": "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde yerleşik bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
+    "about": "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde faaliyet gösteren bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
     "navigation": "Sayfalar",
     "contact": "İletişim",
     "since": "2014'ten Beri"
@@ -60,26 +67,27 @@
   },
   "home": {
     "title": "Ana Sayfa | En-Ka Makine Kalıp",
-    "description": "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde yerleşik bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
-    "seoH1": "CNC Freze ve Torna İmalatı | En-Ka Makine Kalıp, Bursa",
+    "description": "En-Ka Makine ve Kalıp, Bursa Çalı Sanayi Bölgesi'nde faaliyet gösteren bir CNC işleme ve kalıp imalat şirketidir. Çeşitli sektörlere hassas işleme ve kalıp imalat hizmetleri sunmaktayız.",
     "hero": {
-      "headline": "CNC Freze ve Torna\nİmalatında Güvenilir Çözüm Ortağınız",
-      "description": "En-Ka Makine Kalıp, prototipten seri üretime kadar tüm CNC işleme ihtiyaçlarınızda hızlı, esnek ve güvenilir çözümler sunar.",
-      "subDescription": "Parçanızı sadece üretmiyoruz — sürecin tamamını sahipleniyoruz."
+      "headline": "Prototipten seri üretime",
+      "description": "CNC frezeleme, CNC tornalama, tel erozyon ve yüzey taşlama yöntemleriyle teknik resminize uygun makine parçaları ve kalıp bileşenleri üretiyoruz."
     },
-    "trust": {
-      "text": "Otomotiv, makine, savunma ve endüstriyel üretim sektörlerine yönelik CNC işleme çözümlerimizle, farklı tolerans ve malzeme ihtiyaçlarına uygun üretim gerçekleştiriyoruz.",
-      "precision": {
-        "value": "±0.01 mm",
-        "label": "Hassasiyet"
+    "projectProcess": {
+      "heading": "Üretime giden üç adım",
+      "description": "Tek adet numuneden seri üretime kadar, teknik resminize ve ihtiyacınız olan adede göre üretim planı hazırlıyoruz.",
+      "quote": "Teklif Al",
+      "call": "Hemen Ara",
+      "drawing": {
+        "title": "Teknik resmi paylaşın",
+        "description": "Parçanın teknik resmini e-postayla gönderin ve ihtiyacınız olan adedi belirtin."
       },
-      "delivery": {
-        "value": "48–72 saat",
-        "label": "Prototip Teslim"
+      "requirements": {
+        "title": "Ölçü, malzeme ve adedi netleştirelim",
+        "description": "Teknik resimdeki ölçü ve toleransları değerlendirip malzeme ve adet bilgisine göre teklif hazırlayalım."
       },
-      "experience": {
-        "value": "10+ yıl",
-        "label": "CNC Tecrübe"
+      "production": {
+        "title": "Üretimi planlayalım",
+        "description": "Teklif onaylandıktan sonra işleme adımlarını ve üretim takvimini planlayalım."
       }
     },
     "who": {
@@ -99,76 +107,181 @@
   },
   "references": {
     "title": "Referanslar",
-    "description": "Bu sayfa En-Ka Makine Kalıp firmasının çözüm ürettiği referans olabilecek firmaları göstermektedir.",
-    "heading": "Referanslar",
-    "subtitle": "Kanıtlanmış Başarı",
-    "others": "ve daha fazlası ..."
+    "description": "En-Ka Makine Kalıp’ın CNC işleme ve kalıp parçası imalatı alanındaki referansları.",
+    "subtitle": "CNC işleme ve kalıp parçası imalatında birlikte çalıştığımız firmalardan bazıları."
   },
   "contact": {
     "title": "İletişim | En-Ka Makine Kalıp",
     "description": "En-Ka Makine ve Kalıp ile iletişime geçin. Adres, telefon ve e-posta bilgilerimize buradan ulaşabilirsiniz.",
-    "heading": "İletişim",
+    "heading": "Projenizi konuşalım",
+    "intro": "Numune, seri üretim ve kalıp parçası talepleriniz için bize ulaşın.",
+    "call": "Ara",
     "tel": "+90 224 441 55 44",
     "href": "tel:+902244415544",
     "fax": "+90 224 441 16 17",
     "email": "bilgi@en-ka.net",
-    "address": "Çalı Sanayi Bölgesi Beyaz Cadde No: 2 Nilüfer / BURSA",
+    "address": "Beyaz Cadde No: 2, Çalı Sanayi Bölgesi, Nilüfer / Bursa",
+    "details": {
+      "heading": "İletişim bilgileri",
+      "phone": "Telefon",
+      "mail": "E-posta",
+      "address": "Adres",
+      "fax": "Faks"
+    },
+    "location": {
+      "heading": "Konum",
+      "directions": "Yol Tarifi Al",
+      "mapTitle": "En-Ka Makine Kalıp konum haritası"
+    },
     "form": {
-      "heading": "Bize Mesaj Gönderin",
+      "heading": "Teklif ve proje talepleri",
+      "intro": "Parçanın malzemesini, adedini ve hedef teslim tarihini belirtin.",
+      "sendDrawing": "Teknik resmi e-postayla gönderin",
       "name": "Ad Soyad",
       "mail": "E-posta Adresi",
       "phone": "Telefon Numarası",
+      "optional": "isteğe bağlı",
       "message": "Mesajınız",
       "btn": "Mesajı Gönder",
+      "sending": "Gönderiliyor…",
       "placeholders": {
         "name": "Ad Soyad",
         "email": "eposta@ornek.com",
         "phone": "+90 5XX XXX XX XX",
-        "message": "Size nasıl yardımcı olabiliriz?"
+        "message": "Parçayı ve işleme ihtiyaçlarınızı kısaca anlatın."
       },
       "error": "Bir hata oluştu. Lütfen daha sonra tekrar deneyiniz."
     },
     "sent": "Mesajınız iletildi. En kısa sürede size dönüş yapacağız."
   },
-  "slides": {
-    "0": {
-      "detail": "Parçanız.\nSorumluluğumuz."
-    },
-    "1": {
-      "detail": "Çizimden metale.\nHızlı ve net."
-    },
-    "2": {
-      "detail": "Prototipten\nseri üretime."
-    },
-    "3": {
-      "detail": "Bursa’da\ngüvenilir CNC firması."
-    },
-    "4": {
-      "detail": "Uzun vadeli\nüretim ortağınız."
-    }
-  },
   "error": {
     "title": "Hata: 404",
     "text": "Sayfa bulunamadı!"
   },
+  "capabilities": {
+    "processes": "İşleme yöntemleri",
+    "description": "En-Ka’nın Bursa’daki CNC frezeleme, CNC tornalama, tel erozyon, yüzey taşlama ve kalıp parçası imalatı kabiliyetlerini inceleyin.",
+    "examples": "Örnek uygulamalar",
+    "details": {
+      "cncMilling": {
+        "heading": "Teknik resme göre prizmatik parçalar",
+        "imageAlt": "Frezelenmiş bağlama plakası, köşebent tipi braket ve cepli gövde",
+        "description": "CNC frezelemede döner kesici takımla düz yüzeyler, cepler, kanallar ve profiller işlenir. İşleme planını hazırlarken malzemeyi, teknik resimdeki referans yüzeylerini ve montaj için kritik ölçüleri değerlendiriyoruz.",
+        "examples": [
+          {
+            "title": "Bağlama plakaları",
+            "description": "Parçayı sabitlemek için konumlandırma cepleri ve bağlantı delikleri bulunan plakalar."
+          },
+          {
+            "title": "Montaj braketleri",
+            "description": "Makine montajı için oturma yüzeyleri ve delik düzeni işlenen braketler."
+          },
+          {
+            "title": "Cepli gövdeler",
+            "description": "İç bileşenlerin yerleşeceği yuva ve ceplerin işlendiği gövdeler."
+          }
+        ]
+      },
+      "cncTurning": {
+        "heading": "Silindirik parçalar ve eş merkezli çaplar",
+        "imageAlt": "Tornalanmış çelik mil, bronz burç ve çelik flanş",
+        "description": "CNC tornalamada iş parçası kendi ekseninde dönerken kesici takım parçaya şekil verir. Dış çap, iç çap, alın yüzeyi ve kanallar parçanın montaj ölçülerine göre işlenir.",
+        "examples": [
+          {
+            "title": "Kademeli miller",
+            "description": "Rulman veya kaplin oturma yüzeyleri için farklı çaplara sahip miller."
+          },
+          {
+            "title": "Burçlar",
+            "description": "Mil veya pimle çalışacak iç ve dış çapları işlenen burçlar."
+          },
+          {
+            "title": "Flanşlar",
+            "description": "Alın yüzeyi ve merkez deliği tornalanan bağlantı parçaları."
+          }
+        ]
+      },
+      "wireEdm": {
+        "heading": "Dar kanallar ve karmaşık kesim profilleri",
+        "imageAlt": "Tel erozyonla kesilmiş zımba, kalıp lokması ve dar kanallı çelik plaka",
+        "description": "Tel erozyonda ince bir tel elektrot ile iş parçası arasındaki elektrik boşalımları malzemeyi aşındırır. Yöntem, sertleştirilmiş takım çeliği gibi iletken metallerde parça kalınlığı boyunca uzanan dar kanallar ve karmaşık profiller için kullanılır.",
+        "examples": [
+          {
+            "title": "Kesme zımbaları",
+            "description": "Sac işleme kalıpları için dış kesim profili işlenen zımbalar."
+          },
+          {
+            "title": "Kesme kalıbı lokmaları",
+            "description": "Zımbayla eşleşen iç kesim profiline sahip kalıp lokmaları."
+          },
+          {
+            "title": "Dar kanallı plakalar",
+            "description": "Plaka kalınlığı boyunca devam eden dar kanallar ve özel biçimli açıklıklar."
+          }
+        ]
+      },
+      "surfaceGrinding": {
+        "heading": "Düzlemsellik ve yüzey kalitesi",
+        "imageAlt": "Yüzeyleri taşlanmış kalıp taban plakası, ara plaka ve dar kılavuz plakası",
+        "description": "Yüzey taşlamada aşındırıcı taş, düz yüzeyden ince bir malzeme tabakası kaldırır. Bu son işlem, teknik resimde belirtilen kalınlık, düzlemsellik, paralellik ve yüzey pürüzlülüğü gereksinimlerini karşılamak için kullanılır.",
+        "examples": [
+          {
+            "title": "Kalıp taban plakaları",
+            "description": "Kalıp bileşenlerinin oturduğu yüzeyleri taşlanan taban plakaları."
+          },
+          {
+            "title": "Ara plakalar",
+            "description": "Montaj boşluğuna uygun kalınlıkta ve paralel yüzeylerde işlenen plakalar."
+          },
+          {
+            "title": "Kılavuz plakaları",
+            "description": "Hareketli parçaların temas ettiği düz yüzeyleri taşlanan plakalar."
+          }
+        ]
+      },
+      "moldParts": {
+        "heading": "Kalıba uyumlu form ve montaj parçaları",
+        "imageAlt": "Çelik form lokması, maça ve kalıp taşıyıcı plakası",
+        "description": "Kalıplanan parçaya form veren ve kalıp elemanlarını taşıyan bileşenleri teknik resme göre işliyoruz. Parçanın kalıba uyumunu belirleyen form yüzeylerini, oturma yüzeylerini ve montaj ölçülerini birlikte değerlendiriyoruz.",
+        "examples": [
+          {
+            "title": "Form lokmaları",
+            "description": "Kalıplanan parçanın dış geometrisinin bir bölümünü oluşturan lokmalar."
+          },
+          {
+            "title": "Kalıp maçaları",
+            "description": "Kalıplanan parçada boşluk veya iç yüzey oluşturan kalıp elemanları."
+          },
+          {
+            "title": "Kalıp taşıyıcı plakaları",
+            "description": "Kalıp elemanlarını taşıyan, montaj delikleri ve oturma yüzeyleri işlenmiş plakalar."
+          }
+        ]
+      }
+    }
+  },
   "services": {
-    "title": "Üretim ve İşleme Kabiliyetlerimiz",
+    "title": "İşleme kabiliyetleri",
     "cta": "Detayları Gör",
     "cncMilling": {
-      "title": "CNC Freze İmalatı",
+      "title": "CNC frezeleme",
       "description": "Karmaşık geometrilere sahip parçaların, yüksek hassasiyet ve yüzey kalitesiyle işlenmesi."
     },
     "cncTurning": {
-      "title": "CNC Torna İşlemleri",
-      "description": "Milimetrik tolerans gerektiren silindirik parçalar için güvenilir ve tekrarlanabilir üretim."
+      "title": "CNC tornalama",
+      "description": "Mil, burç ve flanş gibi silindirik parçaların teknik resme göre işlenmesi."
     },
     "moldParts": {
-      "title": "Kalıp Parça Üretimi",
+      "title": "Kalıp parçaları",
       "description": "Seri üretime uygun, kalite kontrol süreçleri ile birlikte yüksek standartlarda üretilmektedir."
     },
     "surfaceGrinding": {
-      "title": "Yüzey Taşlama İşlemleri",
-      "description": "Parçalarınızın yüzeylerinde mikron düzeyinde hassasiyet ve mükemmel parlaklık sağlıyoruz."
+      "title": "Yüzey taşlama",
+      "description": "Düz yüzeylerde istenen kalınlık, düzlemsellik ve yüzey kalitesine yönelik son işlem."
+    },
+    "wireEdm": {
+      "title": "Tel erozyon",
+      "description": "İletken metallerde karmaşık profillerin ince bir tel elektrotla hassas şekilde kesilmesi."
     }
   },
   "faq": {
@@ -197,21 +310,29 @@
       }
     ]
   },
-  "cta": {
-    "home": {
-      "title": "Projeniz İçin Doğru CNC Çözümünü Planlayalım",
-      "description": "Teknik çizim, numune üretim veya seri imalat ihtiyaçlarınız için bizimle iletişime geçin. Size en uygun üretim çözümünü birlikte belirleyelim.",
-      "call": "Hemen Ara",
-      "offer": "Teklif Al"
-    }
-  },
   "machines": {
     "title": "Makine Parkuru | Enka",
     "description": "Bu sayfa Enka Makine Kalıp firması makine parkuru sayfasıdır.",
     "badge": "Hassas Donanım",
     "heading": "Makine Parkuru",
     "specs": "Özellikler",
+    "technicalDetails": "Teknik detaylar",
+    "closeDetails": "Kapat",
     "list": [
+      {
+        "id": 14,
+        "name": "KAFO CV-8",
+        "desc": "Dik İşleme Merkezi",
+        "model": "2026 Model",
+        "imageAlt": "KAFO CV-8A katalog görseli",
+        "specs": {
+          "spec1": "Eksen hareketi (X/Y/Z): 860 × 520 × 480 mm",
+          "spec2": "Tabla ölçüsü: 1.000 × 520 mm",
+          "spec3": "Maksimum tabla yükü: 500 kg",
+          "spec4": "Standart iş mili devri: 10.000 dev/dk",
+          "spec5": "Standart takım magazini: 24 takım"
+        }
+      },
       {
         "id": 0,
         "name": "HYUNDAI F4600 II",
@@ -313,6 +434,19 @@
           "spec4": "3 Eksen"
         },
         "type": "Masuralı Tip"
+      },
+      {
+        "id": 13,
+        "name": "PRIMINER V11L",
+        "desc": "Dik İşleme Merkezi",
+        "model": "",
+        "specs": {
+          "spec1": "Eksen hareketi (X/Y/Z): 1.100 × 600 × 600 mm",
+          "spec2": "Tabla ölçüsü: 1.200 × 600 mm",
+          "spec3": "Standart iş mili devri: 10.000 dev/dk",
+          "spec4": "Hızlı hareket (X/Y/Z): 36 m/dk",
+          "spec5": "Standart takım magazini: 24 takım"
+        }
       },
       {
         "id": 7,

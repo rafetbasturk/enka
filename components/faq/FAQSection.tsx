@@ -13,8 +13,8 @@ export function FAQSection() {
   }[];
 
   return (
-    <section className="py-24 bg-muted/20">
-      <div className="max-w-4xl mx-auto px-6">
+    <section className="bg-muted/20 pt-8 pb-24 md:pt-12">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -4,7 +4,7 @@ import { SEO } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SEO.site.baseUrl;
 
-  const routes = ["", "/machines", "/references", "/contact"];
+  const routes = ["", "/capabilities", "/machines", "/references", "/contact"];
   const locales = ["en", "tr"];
 
   const sitemap: MetadataRoute.Sitemap = [];

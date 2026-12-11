@@ -1,7 +1,7 @@
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { routing } from "@/i18n/routing";
+import { getLocalizedAlternates, routing } from "@/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -11,7 +11,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SEO } from "@/lib/seo";
 import type { Viewport } from "next";
-import Since from "@/components/Since";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -59,13 +58,7 @@ export async function generateMetadata({
     keywords: messages.keywords,
     category: messages.category,
 
-    alternates: {
-      canonical: "/",
-      languages: {
-        en: "/en",
-        tr: "/tr",
-      },
-    },
+    alternates: getLocalizedAlternates(locale, "/"),
 
     inLanguage: locale,
 
@@ -153,7 +146,6 @@ export default async function LocaleLayout({
             <div className="flex flex-col min-h-screen">
               <Navbar />
               <main className="grow">{children}</main>
-              <Since />
               <Footer />
             </div>
           </ThemeProvider>

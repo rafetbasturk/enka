@@ -1,96 +1,64 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
-import { motion } from "motion/react";
-import { useCallback, useEffect, useState, forwardRef } from "react";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { cn } from "@/lib/utils";
+import { useSyncExternalStore } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const themes = [
-  {
-    key: "system",
-    icon: Monitor,
-    label: "System theme",
-  },
-  {
-    key: "light",
-    icon: Sun,
-    label: "Light theme",
-  },
-  {
-    key: "dark",
-    icon: Moon,
-    label: "Dark theme",
-  },
+  { value: "system", icon: Monitor },
+  { value: "light", icon: Sun },
+  { value: "dark", icon: Moon },
 ] as const;
 
-interface ThemeSwitcherProps extends React.HTMLAttributes<HTMLDivElement> {
-  className?: string;
-}
+const subscribeToHydration = () => () => {};
 
-export const ThemeSwitcher = forwardRef<HTMLDivElement, ThemeSwitcherProps>(
-  ({ className = "", ...props }, ref) => {
-    const { theme, setTheme } = useTheme();
+export function ThemeSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
+  const t = useTranslations("navbar");
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
 
-    const [mounted, setMounted] = useState(false);
+  const selectedTheme = mounted ? theme : "system";
+  const selected =
+    themes.find(({ value }) => value === selectedTheme) ?? themes[0];
+  const SelectedIcon = selected.icon;
+  const label = `${t("theme")} · ${t(`themeSwitcher.${selected.value}`)}`;
 
-    const handleThemeClick = useCallback(
-      (themeKey: string) => {
-        setTheme(themeKey);
-      },
-      [setTheme],
-    );
-
-    // Prevent hydration mismatch
-    useEffect(() => {
-      setMounted(true);
-    }, []);
-
-    if (!mounted) {
-      return null;
-    }
-
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          "relative isolate flex h-8 rounded-full bg-background p-1 ring-1 ring-border",
-          className,
-        )}
-        {...props}
+  return (
+    <Select value={selected.value} onValueChange={setTheme} disabled={!mounted}>
+      <SelectTrigger
+        size="sm"
+        className={fullWidth ? "min-h-11 w-full" : "w-14 gap-1 rounded-full px-2"}
+        aria-label={label}
+        title={label}
       >
-        {themes.map(({ key, icon: Icon, label }) => {
-          const isActive = theme === key;
-
-          return (
-            <button
-              aria-label={label}
-              className="relative h-6 w-6 rounded-full cursor-pointer z-10"
-              key={key}
-              onClick={() => handleThemeClick(key)}
-              type="button"
-            >
-              {isActive && (
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-primary z-[-1]"
-                  layoutId="activeTheme"
-                  transition={{ type: "spring", duration: 0.5 }}
-                />
-              )}
-              <Icon
-                className={cn(
-                  "m-auto h-4 w-4 transition-colors duration-200",
-                  isActive
-                    ? "text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              />
-            </button>
-          );
-        })}
-      </div>
-    );
-  },
-);
-
-ThemeSwitcher.displayName = "ThemeSwitcher";
+        <SelectValue>
+          <SelectedIcon aria-hidden="true" />
+          {fullWidth && <span>{label}</span>}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent position="popper" align="start" collisionPadding={8}>
+        <SelectGroup>
+          {themes.map(({ value, icon: Icon }) => (
+            <SelectItem key={value} value={value}>
+              <Icon aria-hidden="true" />
+              {t(`themeSwitcher.${value}`)}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  );
+}

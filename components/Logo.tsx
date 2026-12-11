@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import logo from "@/public/Logo.png";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface LogoProps {
   className?: string;
@@ -12,6 +12,7 @@ interface LogoProps {
   height?: number;
   priority?: boolean;
   itemProp?: string;
+  isCurrent?: boolean;
 }
 
 export default function Logo({
@@ -20,15 +21,18 @@ export default function Logo({
   height = 40,
   priority = false,
   itemProp,
+  isCurrent,
 }: LogoProps) {
   const locale = useLocale();
+  const t = useTranslations("navbar");
 
   return (
     <Link
       href="/"
       locale={locale}
       itemProp={itemProp}
-      aria-label="En-Ka Makine Kalıp Home"
+      aria-label={`En-Ka Makine Kalıp · ${t("home")}`}
+      aria-current={isCurrent ? "page" : undefined}
       className={cn(
         "block relative hover:opacity-80 transition-opacity",
         className,

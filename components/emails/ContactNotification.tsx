@@ -1,5 +1,3 @@
-import * as React from "react";
-
 interface ContactNotificationProps {
   name: string;
   email: string;
@@ -7,9 +5,12 @@ interface ContactNotificationProps {
   message: string;
 }
 
-export const ContactNotification: React.FC<
-  Readonly<ContactNotificationProps>
-> = ({ name, email, phone, message }) => (
+export const ContactNotification = ({
+  name,
+  email,
+  phone,
+  message,
+}: Readonly<ContactNotificationProps>) => (
   <div style={{ fontFamily: "sans-serif", padding: "20px", color: "#333" }}>
     <h1 style={{ color: "#000", fontSize: "24px", marginBottom: "20px" }}>
       Yeni İletişim Formu Mesajı

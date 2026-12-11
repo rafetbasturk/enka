@@ -1,99 +1,47 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Printer } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Mail, MapPin, Phone, Printer } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export default function ContactDetails() {
   const t = useTranslations("contact");
+  const details = [
+    { label: t("details.phone"), value: t("tel"), href: t("href"), icon: Phone },
+    { label: t("details.mail"), value: t("email"), href: `mailto:${t("email")}`, icon: Mail },
+    { label: t("details.address"), value: t("address"), icon: MapPin },
+    { label: t("details.fax"), value: t("fax"), icon: Printer },
+  ];
 
   return (
-    <div className="space-y-8">
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          {t("heading")}
-        </h1>
-        <p className="mt-4 text-muted-foreground leading-relaxed">
-          {t("description")}
-        </p>
-      </motion.div>
-
-      <div className="grid gap-6">
-        <DetailItem
-          icon={<Phone className="w-6 h-6" />}
-          label={t("form.phone")}
-          value={t("tel")}
-          href={t("href")}
-          delay={0.1}
-        />
-        <DetailItem
-          icon={<Printer className="w-6 h-6" />}
-          label="Fax"
-          value={t("fax")}
-          delay={0.2}
-        />
-        <DetailItem
-          icon={<Mail className="w-6 h-6" />}
-          label={t("form.mail")}
-          value={t("email")}
-          href={`mailto:${t("email")}`}
-          delay={0.3}
-        />
-        <DetailItem
-          icon={<MapPin className="w-6 h-6" />}
-          label="Address"
-          value={t("address")}
-          delay={0.4}
-        />
-      </div>
-    </div>
-  );
-}
-
-function DetailItem({
-  icon,
-  label,
-  value,
-  href,
-  delay,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  href?: string;
-  delay: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-      className="flex gap-4 p-4 rounded-2xl border bg-background/50 backdrop-blur-sm hover:border-primary/50 transition-colors group"
+    <Card
+      role="region"
+      aria-labelledby="contact-details-heading"
+      className="h-full gap-3 border-(--home-line) bg-(--home-panel) py-4 text-(--home-ink) shadow-none sm:py-6"
     >
-      <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors shrink-0">
-        {icon}
-      </div>
-      <div>
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest leading-none mb-1">
-          {label}
-        </p>
-        {href ? (
-          <a
-            href={href}
-            className="text-lg font-medium text-foreground hover:text-primary transition-colors inline-block"
-          >
-            {value}
-          </a>
-        ) : (
-          <p className="text-lg font-medium text-foreground">{value}</p>
-        )}
-      </div>
-    </motion.div>
+      <CardHeader className="px-4 sm:px-6">
+        <h2 id="contact-details-heading" className="text-xl font-semibold tracking-tight sm:text-2xl">
+          {t("details.heading")}
+        </h2>
+      </CardHeader>
+      <CardContent className="px-4 sm:px-6">
+        <dl className="divide-y divide-(--home-line) border-t border-(--home-line)">
+          {details.map(({ label, value, href, icon: Icon }) => (
+            <div key={label} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 py-4 last:pb-0">
+              <Icon aria-hidden="true" className="row-span-2 mt-0.5 size-5 text-(--home-action)" />
+              <dt className="text-sm font-medium">{label}</dt>
+              <dd className="col-start-2 text-sm leading-relaxed text-muted-foreground">
+                {href ? (
+                  <a
+                    href={href}
+                    className="rounded-sm text-(--home-ink) underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    {value}
+                  </a>
+                ) : value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
+    </Card>
   );
 }

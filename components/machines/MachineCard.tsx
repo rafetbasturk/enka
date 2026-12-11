@@ -1,105 +1,104 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Image, { StaticImageData } from "next/image";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Settings2, Calendar, HardDrive } from "lucide-react";
-import { Badge } from "../ui/badge";
+import Image, { type StaticImageData } from "next/image";
+import { useTranslations } from "next-intl";
+import { ChevronRight, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 export interface Machine {
   id: number;
   name: string;
   desc: string;
   model: string;
+  imageAlt?: string;
   specs: Record<string, string>;
   type?: string;
 }
 
 interface MachineProps {
-  specs: string;
   machine: Machine;
   image: StaticImageData;
 }
 
-export function MachineCard({ specs, machine, image }: MachineProps) {
+export function MachineCard({ machine, image }: MachineProps) {
+  const t = useTranslations("machines");
+  const specs = Object.entries(machine.specs);
+  const detailsLabel = t("technicalDetails");
+
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 20 },
-        show: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.6, ease: "easeOut" },
-        },
-      }}
-      whileHover={{ y: -8 }}
-    >
-      <Card className="group relative overflow-hidden h-full bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl border border-zinc-200/50 dark:border-white/10 transition-all duration-500 hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/30">
-        <CardHeader className="p-0 overflow-hidden relative aspect-4/3">
-          <Image
-            src={image}
-            alt={machine.name}
-            fill
-            className="object-contain transition-transform duration-1000 group-hover:scale-110"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-          {/* Subtle overlay gradient */}
-          <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
+    <Card className="h-full gap-0 overflow-hidden py-0 shadow-none transition-colors hover:border-primary/40">
+      <CardHeader className="relative h-40 shrink-0 overflow-hidden bg-muted/45 p-0 sm:h-48">
+        <Image
+          src={image}
+          alt={machine.imageAlt ?? machine.name}
+          fill
+          className="object-contain p-2"
+          sizes="(min-width: 1280px) 392px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+        />
+      </CardHeader>
 
-          <div className="absolute top-0 right-4 z-10 flex flex-col gap-2 scale-90 origin-top-right group-hover:scale-100 transition-transform duration-500">
-            <Badge className="bg-primary/90 text-white backdrop-blur-md border-none px-3 py-1 shadow-lg">
-              <Calendar className="w-3.5 h-3.5 mr-1.5" />
-              {machine.model}
-            </Badge>
-          </div>
-
-          {machine.type && (
-            <div className="absolute bottom-4 left-4 z-10">
-              <Badge
-                variant="outline"
-                className="bg-white/10 text-white backdrop-blur-md border-white/20 px-3 py-1"
-              >
-                <HardDrive className="w-3.5 h-3.5 mr-1.5" />
-                {machine.type}
-              </Badge>
-            </div>
+      <CardContent className="px-4 py-3">
+        <h2 className="text-base leading-tight font-semibold">{machine.name}</h2>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+          <p>{machine.desc}</p>
+          {machine.model && (
+            <>
+              <span aria-hidden="true">·</span>
+              <p>{machine.model}</p>
+            </>
           )}
-        </CardHeader>
+        </div>
 
-        <CardContent className="p-8 space-y-6">
-          <div className="relative">
-            <div className="absolute -left-4 top-0 w-1 h-full bg-primary/0 group-hover:bg-primary transition-all duration-500 rounded-full" />
-            <h3 className="text-2xl font-black tracking-tight text-foreground group-hover:text-primary transition-colors duration-300 leading-tight">
-              {machine.name}
-            </h3>
-            <p className="text-sm text-muted-foreground font-semibold mt-2 flex items-center gap-2">
-              <span className="w-4 h-px bg-primary/30" />
-              {machine.desc}
-            </p>
-          </div>
+        <ul role="list" className="mt-3 grid gap-1 border-t border-border pt-3 text-sm leading-snug">
+          {specs.slice(0, 2).map(([key, value]) => (
+            <li key={key}>{value}</li>
+          ))}
+        </ul>
+      </CardContent>
 
-          <div className="space-y-4 pt-6 border-t border-zinc-200/50 dark:border-white/5">
-            <div className="flex items-center text-[10px] font-black text-primary/60 uppercase tracking-[0.2em]">
-              <Settings2 className="w-3 h-3 mr-2" />
-              {specs}
+      <CardFooter className="mt-auto px-2 pb-1">
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              className="w-full justify-between px-2 text-primary"
+              aria-label={`${detailsLabel} · ${machine.name}`}
+            >
+              {detailsLabel}
+              <ChevronRight aria-hidden="true" data-icon="inline-end" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent className="w-full gap-0 overflow-y-auto sm:max-w-md" showCloseButton={false}>
+            <SheetHeader className="border-b border-border p-5 pr-14">
+              <SheetTitle className="text-xl tracking-tight">{machine.name}</SheetTitle>
+              <SheetDescription>
+                {[machine.desc, machine.model, machine.type].filter(Boolean).join(" · ")}
+              </SheetDescription>
+              <SheetClose asChild>
+                <Button variant="ghost" size="icon" className="absolute top-3 right-3" aria-label={t("closeDetails")}>
+                  <X aria-hidden="true" />
+                </Button>
+              </SheetClose>
+            </SheetHeader>
+            <div className="p-5">
+              <h3 className="mb-1 text-sm font-semibold">{t("specs")}</h3>
+              <ul role="list" className="divide-y divide-border text-sm leading-relaxed">
+                {specs.map(([key, value]) => (
+                  <li key={key} className="py-3">{value}</li>
+                ))}
+              </ul>
             </div>
-            <ul className="grid grid-cols-1 gap-y-2.5">
-              {Object.entries(machine.specs).map(([key, value]) => (
-                <li
-                  key={key}
-                  className="flex items-start text-sm text-zinc-600 dark:text-zinc-400 leading-snug"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary/40 mt-1.5 mr-3 shrink-0 group-hover:bg-primary transition-colors duration-500" />
-                  {value}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </CardContent>
-
-        {/* Decorative corner accent */}
-        <div className="absolute -bottom-6 -right-6 w-12 h-12 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/20 transition-colors duration-500" />
-      </Card>
-    </motion.div>
+          </SheetContent>
+        </Sheet>
+      </CardFooter>
+    </Card>
   );
 }

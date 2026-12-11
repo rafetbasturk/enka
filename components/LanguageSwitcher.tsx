@@ -1,61 +1,66 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { startTransition } from "react";
+import { usePathname, useRouter } from "@/i18n/routing";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+const languages = [
+  { locale: "en", flag: "🇺🇸" },
+  { locale: "tr", flag: "🇹🇷" },
+] as const;
+
+export function LanguageSwitcher({ fullWidth = false }: { fullWidth?: boolean }) {
   const t = useTranslations("navbar");
   const locale = useLocale();
-  const router = useRouter();
   const pathname = usePathname();
-  const handleLanguageChange = (newLocale: string) => {
-    startTransition(() => {
-      router.replace(pathname, { locale: newLocale });
-    });
-  };
+  const router = useRouter();
+  const selected =
+    languages.find((language) => language.locale === locale) ?? languages[0];
+  const label = `${t("language")} · ${t(`languageSwitcher.${selected.locale}`)}`;
 
   return (
-    <div className={cn("relative", className)}>
-      <span className="sr-only">Language selector</span>
-      <div className="sr-only">
-        <Link href={pathname} locale="tr">
-          Türkçe
-        </Link>
-        <Link href={pathname} locale="en">
-          English
-        </Link>
-      </div>
-      <Select value={locale} onValueChange={handleLanguageChange}>
-        <SelectTrigger
-          className="w-32 bg-background/50 backdrop-blur-sm border-input hover:bg-accent hover:text-accent-foreground transition-colors"
-          aria-label="Select language"
-        >
-          <SelectValue placeholder={t("language")} />
-        </SelectTrigger>
-        <SelectContent align="end">
-          <SelectItem value="en">
-            <div className="flex items-center gap-2">
-              <span className="text-lg leading-none">🇺🇸</span>
-              <span className="font-medium">{t("languageSwitcher.en")}</span>
-            </div>
-          </SelectItem>
-          <SelectItem value="tr">
-            <div className="flex items-center gap-2">
-              <span className="text-lg leading-none">🇹🇷</span>
-              <span className="font-medium">{t("languageSwitcher.tr")}</span>
-            </div>
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
+    <Select
+      value={selected.locale}
+      onValueChange={(locale) => {
+        startTransition(() => {
+          router.replace(pathname, { locale });
+        });
+      }}
+    >
+      <SelectTrigger
+        size="sm"
+        className={fullWidth ? "min-h-11 w-full" : "w-14 gap-1 rounded-full px-2"}
+        aria-label={label}
+        title={label}
+      >
+        <SelectValue>
+          <span aria-hidden="true" className="text-base leading-none">
+            {selected.flag}
+          </span>
+          {fullWidth && <span>{label}</span>}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent position="popper" align="start" collisionPadding={8}>
+        <SelectGroup>
+          {languages.map(({ locale, flag }) => {
+            const label = t(`languageSwitcher.${locale}`);
+            return (
+              <SelectItem key={locale} value={locale} textValue={label}>
+                <span aria-hidden="true" className="text-base leading-none">{flag}</span>
+                {label}
+              </SelectItem>
+            );
+          })}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
   );
 }

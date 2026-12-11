@@ -1,0 +1,58 @@
+.page {
+  --home-surface: #f8f9f7;
+  --home-panel: #fff;
+  --home-ink: #172431;
+  --home-line: #dce3e7;
+  --home-action: #075d93;
+  --home-action-text: #fff;
+
+  background: var(--home-surface);
+  color: var(--home-ink);
+}
+
+:global(.dark) .page {
+  --home-surface: #171d23;
+  --home-panel: #202830;
+  --home-ink: #edf3f7;
+  --home-line: #3b4854;
+  --home-action: #8ed2f6;
+  --home-action-text: #0c2d45;
+}
+
+.container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.hero {
+  min-height: clamp(25rem, 45vw, 36rem);
+}
+
+@media (width < 40rem) {
+  .homePage .container {
+    padding-inline: 1rem;
+  }
+
+  .hero {
+    min-height: clamp(29rem, 71svh, 37.5rem);
+  }
+}
+
+.capabilityShade {
+  background:
+    linear-gradient(180deg, #071019bf 0%, #07101926 44%, #071019e6 100%),
+    linear-gradient(90deg, #07101991 0%, #0710192b 65%);
+}
+
+.homeHeroShade {
+  background:
+    linear-gradient(90deg, #091520e6, #091520bd 34%, #09152066 58%, transparent 80%),
+    linear-gradient(0deg, #0915208c, #09152073 28%, transparent 67%);
+}
+
+@media (width < 40rem) {
+  .homeHeroShade {
+    background: linear-gradient(0deg, #091520ed, #091520bf 30%, #09152038 63%, transparent 82%);
+  }
+}

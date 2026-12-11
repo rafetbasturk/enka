@@ -1,6 +1,7 @@
 {
   "navbar": {
     "home": "Home",
+    "capabilities": "Capabilities",
     "machines": "Machines",
     "references": "References",
     "contact": "Contact",
@@ -8,6 +9,12 @@
     "languageSwitcher": {
       "en": "English",
       "tr": "Turkish"
+    },
+    "theme": "Theme",
+    "themeSwitcher": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
     }
   },
 
@@ -59,25 +66,26 @@
   "home": {
     "title": "Home | En-Ka Machining & Mold",
     "description": "En-Ka Machining & Mold is a CNC machining and mold manufacturing company based in Bursa Çalı Sanayi Bölgesi. We provide precision machining and mold manufacturing services for various industries.",
-    "seoH1": "CNC Milling and Turning | En-Ka Machining & Mold, Bursa",
     "hero": {
-      "headline": "Your Reliable Partner\nfor CNC Milling & Turning",
-      "description": "En-Ka Machining delivers fast, flexible and dependable CNC solutions from prototyping to full-scale production.",
-      "subDescription": "We don’t just manufacture parts — we take ownership of your entire process."
+      "headline": "From prototype to series production",
+      "description": "We manufacture machine parts and mold components to your technical drawing using CNC milling, CNC turning, wire EDM, and surface grinding."
     },
-    "trust": {
-      "text": "We provide CNC machining solutions for automotive, machinery, defense, and industrial manufacturing sectors, meeting a wide range of tolerance and material requirements.",
-      "precision": {
-        "value": "±0.01 mm",
-        "label": "Precision"
+    "projectProcess": {
+      "heading": "Three steps to production",
+      "description": "From a single prototype to series production, we plan each job around your technical drawing and required quantity.",
+      "quote": "Request a quote",
+      "call": "Call now",
+      "drawing": {
+        "title": "Share your technical drawing",
+        "description": "Email us your part drawing and let us know how many pieces you need."
       },
-      "delivery": {
-        "value": "48–72 hrs",
-        "label": "Prototype Delivery"
+      "requirements": {
+        "title": "Confirm dimensions, material, and quantity",
+        "description": "We review the dimensions and tolerances on your drawing, then prepare a quote based on the material and quantity."
       },
-      "experience": {
-        "value": "10+ years",
-        "label": "CNC Experience"
+      "production": {
+        "title": "Plan production",
+        "description": "Once you approve the quote, we plan the machining steps and production schedule."
       }
     },
     "who": {
@@ -107,77 +115,182 @@
 
   "references": {
     "title": "References",
-    "description": "This page shows the references of En-Ka Machine & Mold Corporation, which has produced solutions for these companies.",
-    "heading": "References",
-    "subtitle": "Proven Track Record",
-    "others": "and many others ..."
+    "description": "Client references for CNC machining and mold part manufacturing by En-Ka Machining & Mold.",
+    "subtitle": "Some of the companies we work with in CNC machining and mold part manufacturing."
   },
 
   "contact": {
     "title": "Contact | En-Ka Machining & Mold",
     "description": "Get in touch with En-Ka Machining & Mold. You can find our address, phone, and email information here.",
-    "heading": "Contact Us",
+    "heading": "Let’s discuss your project",
+    "intro": "Get in touch for prototypes, series production, and mold components.",
+    "call": "Call",
     "tel": "+90 224 441 55 44",
     "href": "tel:+902244415544",
     "fax": "+90 224 441 16 17",
     "email": "bilgi@en-ka.net",
-    "address": "Çalı Sanayi Bölgesi Beyaz Cadde No: 2 Nilüfer / BURSA",
+    "address": "Beyaz Cadde No. 2, Çalı Industrial Zone, Nilüfer, Bursa",
+    "details": {
+      "heading": "Contact details",
+      "phone": "Phone",
+      "mail": "Email",
+      "address": "Address",
+      "fax": "Fax"
+    },
+    "location": {
+      "heading": "Location",
+      "directions": "Get Directions",
+      "mapTitle": "Map of En-Ka Machining & Mold"
+    },
     "form": {
-      "heading": "Send Us a Message",
+      "heading": "Quotes and project inquiries",
+      "intro": "Include the material, quantity, and target delivery date for your part.",
+      "sendDrawing": "Email your technical drawing",
       "name": "Full Name",
       "mail": "Email Address",
       "phone": "Phone Number",
+      "optional": "optional",
       "message": "Your Message",
       "btn": "Send Message",
+      "sending": "Sending…",
       "placeholders": {
         "name": "Full Name",
         "email": "email@example.com",
         "phone": "+90 5XX XXX XX XX",
-        "message": "How can we help you?"
+        "message": "Briefly describe your part and machining requirements."
       },
       "error": "Something went wrong. Please try again later."
     },
     "sent": "Your message has been sent. We will get back to you shortly."
   },
-  "slides": {
-    "0": {
-      "detail": "Your part.\nOur responsibility."
-    },
-    "1": {
-      "detail": "From drawing to metal.\nFast and precise."
-    },
-    "2": {
-      "detail": "From prototype\nto production."
-    },
-    "3": {
-      "detail": "A reliable CNC workshop\nin Bursa."
-    },
-    "4": {
-      "detail": "Your long-term\nmanufacturing partner."
-    }
-  },
   "error": {
     "title": "Error: 404",
     "text": "Page not found!"
   },
+  "capabilities": {
+    "processes": "Machining processes",
+    "description": "Explore En-Ka’s CNC milling, CNC turning, wire EDM, surface grinding, and mold part manufacturing capabilities in Bursa.",
+    "examples": "Example applications",
+    "details": {
+      "cncMilling": {
+        "heading": "Prismatic parts made to drawing",
+        "imageAlt": "A milled fixture plate, angle bracket, and pocketed housing",
+        "description": "CNC milling uses a rotating cutting tool to machine flat faces, pockets, slots, and profiles. We plan the work around the material, datum surfaces, and dimensions critical to assembly.",
+        "examples": [
+          {
+            "title": "Fixture plates",
+            "description": "Plates with locating pockets and mounting holes for positioning and securing parts."
+          },
+          {
+            "title": "Mounting brackets",
+            "description": "Brackets with machined seating faces and hole patterns for machine assemblies."
+          },
+          {
+            "title": "Pocketed housings",
+            "description": "Housings with machined seats and recesses for internal components."
+          }
+        ]
+      },
+      "cncTurning": {
+        "heading": "Cylindrical parts and concentric diameters",
+        "imageAlt": "A turned steel shaft, bronze bushing, and steel flange",
+        "description": "In CNC turning, the workpiece rotates while a cutting tool shapes it. Outside diameters, bores, faces, and grooves are machined to suit the part’s assembly dimensions.",
+        "examples": [
+          {
+            "title": "Stepped shafts",
+            "description": "Shafts with multiple diameters for bearing or coupling seats."
+          },
+          {
+            "title": "Bushings",
+            "description": "Bushings with machined inner and outer diameters to fit a shaft or pin."
+          },
+          {
+            "title": "Flanges",
+            "description": "Connecting parts with turned faces and center bores."
+          }
+        ]
+      },
+      "wireEdm": {
+        "heading": "Narrow slots and intricate cut profiles",
+        "imageAlt": "A wire-cut punch, die insert, and steel plate with narrow through-slots",
+        "description": "Wire EDM removes material through electrical discharges between a thin wire electrode and the workpiece. It is used for narrow slots and intricate profiles that run through conductive materials such as hardened tool steel.",
+        "examples": [
+          {
+            "title": "Blanking punches",
+            "description": "Punches with profiled cutting edges for sheet metal tooling."
+          },
+          {
+            "title": "Die inserts",
+            "description": "Tooling inserts with internal cut profiles that match the punch."
+          },
+          {
+            "title": "Slotted plates",
+            "description": "Plates with narrow slots and shaped openings cut through their thickness."
+          }
+        ]
+      },
+      "surfaceGrinding": {
+        "heading": "Flatness and surface finish",
+        "imageAlt": "A ground mold base plate, spacer plate, and narrow guide plate",
+        "description": "Surface grinding removes a thin layer of material from a flat face with an abrasive wheel. This finishing operation helps meet the thickness, flatness, parallelism, and surface roughness specified on the drawing.",
+        "examples": [
+          {
+            "title": "Mold base plates",
+            "description": "Base plates with ground seating faces for mold components."
+          },
+          {
+            "title": "Spacer plates",
+            "description": "Plates finished to the thickness and parallelism required by the assembly."
+          },
+          {
+            "title": "Guide plates",
+            "description": "Plates with ground contact surfaces for moving components."
+          }
+        ]
+      },
+      "moldParts": {
+        "heading": "Forming and mounting components for molds",
+        "imageAlt": "A steel cavity insert, raised mold core, and support plate",
+        "description": "We machine the components that shape the molded part and support the mold assembly. We review forming surfaces, seating faces, and mounting dimensions together to help each component fit the mold as specified.",
+        "examples": [
+          {
+            "title": "Cavity inserts",
+            "description": "Inserts that form part of the molded component’s outer shape."
+          },
+          {
+            "title": "Mold cores",
+            "description": "Mold components that form cavities or internal surfaces in the molded part."
+          },
+          {
+            "title": "Mold support plates",
+            "description": "Plates with machined mounting holes and seating faces for mold components."
+          }
+        ]
+      }
+    }
+  },
   "services": {
-    "title": "Manufacturing and Machining Capabilities",
+    "title": "Machining capabilities",
     "cta": "View Details",
     "cncMilling": {
-      "title": "CNC Milling",
+      "title": "CNC milling",
       "description": "Machining of complex geometries with high precision and superior surface quality."
     },
     "cncTurning": {
-      "title": "CNC Turning",
-      "description": "Reliable and repeatable production for cylindrical parts requiring micron-level tolerances."
+      "title": "CNC turning",
+      "description": "Shafts, bushings, flanges, and other cylindrical parts turned to drawing."
     },
     "moldParts": {
-      "title": "Mold Part Manufacturing",
+      "title": "Mold parts",
       "description": "High-precision mold parts suitable for serial production."
     },
     "surfaceGrinding": {
-      "title": "Surface Grinding Services",
-      "description": "We provide micron-level precision and perfect surface finish for your components."
+      "title": "Surface grinding",
+      "description": "Finishing for flat faces with specified thickness, flatness, and surface finish."
+    },
+    "wireEdm": {
+      "title": "Wire EDM",
+      "description": "Precise cuts and intricate profiles in electrically conductive metals using a fine wire electrode."
     }
   },
   "faq": {
@@ -206,21 +319,29 @@
       }
     ]
   },
-  "cta": {
-    "home": {
-      "title": "Let’s Plan the Right CNC Solution for Your Project",
-      "description": "Contact us for your technical drawings, prototype production, or serial manufacturing needs. Let’s determine the most suitable solution together.",
-      "call": "Call Now",
-      "offer": "Request a Quote"
-    }
-  },
   "machines": {
     "title": "Machine Park | Enka",
     "description": "This is the machine park page of Enka Machine & Mold Corporation.",
     "badge": "Precision Equipment",
     "heading": "Machine Park",
     "specs": "Specifications",
+    "technicalDetails": "Technical details",
+    "closeDetails": "Close",
     "list": [
+      {
+        "id": 14,
+        "name": "KAFO CV-8",
+        "desc": "Vertical Machining Center",
+        "model": "2026 Model",
+        "imageAlt": "KAFO CV-8A catalog image",
+        "specs": {
+          "spec1": "Axis travel (X/Y/Z): 860 × 520 × 480 mm",
+          "spec2": "Table size: 1,000 × 520 mm",
+          "spec3": "Maximum table load: 500 kg",
+          "spec4": "Standard spindle speed: 10,000 rpm",
+          "spec5": "Standard tool magazine: 24 tools"
+        }
+      },
       {
         "id": 0,
         "name": "HYUNDAI F4600 II",
@@ -323,6 +444,19 @@
           "spec4": "3 Axis"
         },
         "type": "Roller Type"
+      },
+      {
+        "id": 13,
+        "name": "PRIMINER V11L",
+        "desc": "Vertical Machining Center",
+        "model": "",
+        "specs": {
+          "spec1": "Axis travel (X/Y/Z): 1,100 × 600 × 600 mm",
+          "spec2": "Table size: 1,200 × 600 mm",
+          "spec3": "Standard spindle speed: 10,000 rpm",
+          "spec4": "Rapid traverse (X/Y/Z): 36 m/min",
+          "spec5": "Standard tool magazine: 24 tools"
+        }
       },
       {
         "id": 7,

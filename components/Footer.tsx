@@ -28,7 +28,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-3">
         {/* Brand */}
         <div>
-          <Logo />
+          <div className="flex items-center gap-3">
+            <Logo className="min-w-0" />
+            <p className="shrink-0 border-l border-muted-foreground/35 py-0.5 pl-3 text-xs font-medium whitespace-nowrap text-muted-foreground">
+              {t("since")}
+            </p>
+          </div>
           <p className="mt-6 text-sm text-muted-foreground">{t("about")}</p>
         </div>
 
